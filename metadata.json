@@ -1,0 +1,6 @@
+{
+  "name": "SYSTEMOPTIMA",
+  "description": "Universal Developer Engineering Intelligence Platform for software assessment, security, performance analysis, optimization, and continuous engineering intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

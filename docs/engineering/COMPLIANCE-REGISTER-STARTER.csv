@@ -1,0 +1,33 @@
+Control_ID,Domain,Requirement_Summary,Status,Evidence_Reference,Notes
+MES-ARC-01,Architecture,Component boundary decoupling,DONE,"src/, server/, src/db/ separation",Zero cross-boundary leakage
+MES-ARC-02,Architecture,Circular dependency elimination,DONE,server/engines/astAnalyzer.ts,AST cycle detection verified
+MES-ARC-03,Architecture,Zero-leaking client bundles,DONE,vite.config.ts,Server secrets excluded from client
+MES-ARC-04,Architecture,Centralized state management,DONE,src/App.tsx,loadedWorkspaceId preserves active tabs
+MES-ARC-05,Architecture,Modularity and vendor code-splitting,DONE,vite.config.ts,Explicit vendor chunks
+MES-ARC-06,Architecture,Strict TypeScript typing system-wide,DONE,tsconfig.json,Zero tsc compiler errors
+MES-SEC-01,Security,Salted scrypt password hashing,DONE,server/security/crypto.ts,scryptSync with 16-byte salt
+MES-SEC-02,Security,HttpOnly signed session cookies,DONE,server/routes/authRoutes.ts,SameSite/Secure/Path=/
+MES-SEC-03,Security,Anti-CSRF request header validation,DONE,server/middleware/auth.ts,X-Requested-With header required
+MES-SEC-04,Security,Outbound SSRF and DNS-rebinding defense,DONE,server/security/ssrf.ts,IP-pinned requests & socket targets
+MES-SEC-05,Security,Headless browser sandbox isolation,DONE,server/engines/browserInspector.ts,Incognito context with route SSRF checks
+MES-SEC-06,Security,Secret redaction on ingestion & AI prompts,DONE,server/security/crypto.ts,Automatic masking of API keys & credentials
+MES-SEC-07,Security,Single-use expiring security tokens,DONE,server/routes/authRoutes.ts,SHA-256 hashed 24h verify & 30m reset tokens
+MES-SEC-08,Security,Content Security Policy and security headers,DONE,server/app.ts,Strict CSP with nosniff and HSTS
+MES-DAT-01,Database,Relational schema integrity via Drizzle ORM,DONE,src/db/schema.ts,PostgreSQL foreign keys and indexes
+MES-DAT-02,Database,Atomic multi-step transaction boundaries,DONE,server/storage/postgresRepository.ts,Atomic db.transaction calls
+MES-DAT-03,Database,Connection pool bounding and timeouts,DONE,src/db/index.ts,max: 10 with statement_timeout: 15s
+MES-DAT-04,Database,Readiness probes and health checks,DONE,server/app.ts,GET /api/health/ready live SELECT 1
+MES-DAT-05,Database,Decimal telemetry float precision,DONE,src/db/schema.ts,double precision columns on telemetry_snapshots
+MES-TST-01,Testing,Automated regression test suite,DONE,tests/*.test.ts,51 tests across 12 suites pass
+MES-TST-02,Testing,Headless Chromium screenshot & WCAG audit,DONE,tests/live_browser.test.ts,Real PNGs and axe-core checks
+MES-TST-03,Testing,End-to-end authentication and routing,DONE,tests/auth_email_verification.test.ts,Live SMTP socket and token lifecycle
+MES-OPT-01,Optimization,Automated detection across 10 modules,DONE,server/engines/optimizationEngine.ts,10 module categories supported
+MES-OPT-02,Optimization,Root-cause & impact analysis,DONE,server/engines/optimizationEngine.ts,Technical justification & risks
+MES-OPT-03,Optimization,Strategy recommendation & effort estimation,DONE,src/components/views/OptimizationView.tsx,Effort and objectives tracking
+MES-OPT-04,Optimization,Original vs optimized code generation,DONE,src/components/views/OptimizationView.tsx,Side-by-side code diff viewer
+MES-OPT-05,Optimization,Approval-gated state transitions,DONE,server/routes/projectRoutes.ts,Mandatory admin/owner approval gate
+MES-OPT-06,Optimization,Safe isolated workspace application,DONE,server/engines/optimizationEngine.ts,Production never modified silently
+MES-OPT-07,Optimization,Automated test validation execution,DONE,server/engines/optimizationEngine.ts,Subprocess test suite execution
+MES-OPT-08,Optimization,Before-and-after benchmark comparison,DONE,server/engines/optimizationEngine.ts,Measurable latency & size metrics
+MES-OPT-09,Optimization,Verification criteria enforcement,DONE,server/routes/projectRoutes.ts,Requires evidence before verified stage
+MES-OPT-10,Optimization,Rollback controls and audit trail,DONE,src/components/views/OptimizationView.tsx,Rollback action and event history

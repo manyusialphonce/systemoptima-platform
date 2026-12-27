@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Semantic light theme surfaces & borders */
+    --so-canvas: #f5f7fb;
+    --so-surface: #ffffff;
+    --so-surface-elevated: #ffffff;
+    --so-surface-subtle: #f1f5f9;
+    --so-surface-well: #f8fafc;
+    --so-border: #e2e8f0;
+    --so-border-strong: #cbd5e1;
+    --so-text: #0f172a;
+    --so-text-secondary: #334155;
+    --so-text-muted: #64748b;
+    --so-accent: #2563eb;
+    --so-accent-hover: #1d4ed8;
+    --so-accent-soft: #eff6ff;
+    --so-cyan: #0891b2;
+    --so-cyan-soft: #ecfeff;
+    --so-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -6px rgba(15, 23, 42, 0.05);
+    --so-shadow-card-hover: 0 4px 12px -4px rgba(15, 23, 42, 0.08), 0 10px 24px -12px rgba(37, 99, 235, 0.12);
+    --so-shadow-overlay: 0 24px 56px -16px rgba(15, 23, 42, 0.22);
+    --so-chart-axis: #64748b;
+    --so-tooltip-bg: #ffffff;
+    --so-tooltip-border: #e2e8f0;
+    --so-tooltip-text: #0f172a;
+  }
+
+  .dark {
+    /* Semantic midnight navy / charcoal dark theme */
+    --so-canvas: #060b14;
+    --so-surface: #0c1424;
+    --so-surface-elevated: #101a2e;
+    --so-surface-subtle: #111c30;
+    --so-surface-well: #080f1c;
+    --so-border: #1b2840;
+    --so-border-strong: #2a3c5c;
+    --so-text: #f1f5f9;
+    --so-text-secondary: #cbd5e1;
+    --so-text-muted: #8ea1bf;
+    --so-accent: #3b82f6;
+    --so-accent-hover: #60a5fa;
+    --so-accent-soft: rgba(59, 130, 246, 0.14);
+    --so-cyan: #22d3ee;
+    --so-cyan-soft: rgba(34, 211, 238, 0.1);
+    --so-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.025) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+    --so-shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 30px -14px rgba(0, 0, 0, 0.72);
+    --so-shadow-overlay: 0 28px 64px -16px rgba(0, 0, 0, 0.8);
+    --so-chart-axis: #8ea1bf;
+    --so-tooltip-bg: #0f1a2e;
+    --so-tooltip-border: #2a3c5c;
+    --so-tooltip-text: #f1f5f9;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--so-canvas);
+    color: var(--so-text);
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--so-canvas);
+    color: var(--so-text);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body,
+  .dark p,
+  .dark span {
+    letter-spacing: 0.004em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--so-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Reusable semantic surface utilities */
+.so-canvas {
+  background-color: var(--so-canvas);
+  color: var(--so-text);
+}
+
+.so-surface {
+  background-color: var(--so-surface);
+  border-color: var(--so-border);
+}
+
+.so-surface-elevated {
+  background-color: var(--so-surface-elevated);
+  border-color: var(--so-border);
+  box-shadow: var(--so-shadow-card);
+}
+
+.so-surface-subtle {
+  background-color: var(--so-surface-subtle);
+  border-color: var(--so-border);
+}
+
+.so-surface-well {
+  background-color: var(--so-surface-well);
+  border-color: var(--so-border);
+}
+
+.so-card {
+  background-color: var(--so-surface);
+  border: 1px solid var(--so-border);
+  box-shadow: var(--so-shadow-card);
+}
+
+.so-card-interactive {
+  background-color: var(--so-surface);
+  border: 1px solid var(--so-border);
+  box-shadow: var(--so-shadow-card);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.so-card-interactive:hover {
+  border-color: var(--so-border-strong);
+  box-shadow: var(--so-shadow-card-hover);
+}
+
+.so-border {
+  border-color: var(--so-border);
+}
+
+.so-border-strong {
+  border-color: var(--so-border-strong);
+}
+
+/* Refined scrollbars for dense tables and sidebars */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.28);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.48);
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print styles for technical & executive reports */
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+  body, html {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .so-surface, .so-surface-well, .so-surface-subtle {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}

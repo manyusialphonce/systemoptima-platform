@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060b14" />
+    <title>Offline — SYSTEMOPTIMA</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #060b14;
+        color: #f8fafc;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 440px;
+        background: #0c1424;
+        border: 1px solid #1e293b;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-size: 15px;
+        color: #f8fafc;
+      }
+      .brand img {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0 0 18px;
+        color: #94a3b8;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .notice {
+        background: rgba(37, 99, 235, 0.08);
+        border: 1px solid rgba(59, 130, 246, 0.25);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 13px;
+        color: #cbd5e1;
+        margin-bottom: 22px;
+        line-height: 1.5;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      button,
+      a.btn {
+        appearance: none;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .primary {
+        background: #2563eb;
+        color: #ffffff;
+        flex: 1;
+      }
+      .secondary {
+        background: #172033;
+        color: #e2e8f0;
+        border: 1px solid #293548;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="brand">
+        <img src="/icon.svg" alt="SYSTEMOPTIMA logo" />
+        <span>SYSTEMOPTIMA</span>
+      </div>
+      <h1>You are currently offline</h1>
+      <p>
+        SYSTEMOPTIMA cannot reach the platform server right now. Check your Wi-Fi or mobile connection and retry.
+      </p>
+      <div class="notice">
+        Live website scanning, repository analysis, authenticated API workspaces, and engineering assistant workflows require an active internet connection.
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" onclick="window.location.reload()">Retry connection</button>
+        <a class="btn secondary" href="/">Home</a>
+      </div>
+    </main>
+  </body>
+</html>

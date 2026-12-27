@@ -1,0 +1,81 @@
+plugins {
+    id 'com.android.application'
+}
+
+def rawAppUrl = (project.findProperty('SYSTEMOPTIMA_APP_URL') ?: System.getenv('SYSTEMOPTIMA_APP_URL') ?: 'https://ais-pre-ebo6xugsdg26oev7briecy-367840399508.europe-west1.run.app').toString().trim()
+def parsedUrl = URI.create(rawAppUrl)
+if (parsedUrl.scheme != 'https' || !parsedUrl.host) {
+    throw new GradleException("SYSTEMOPTIMA_APP_URL must be a valid https:// URL. Received: ${rawAppUrl}")
+}
+
+def keystoreProps = new Properties()
+def keystorePropsFile = rootProject.file('keystore.properties')
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+def releaseStorePath = keystoreProps.getProperty('storeFile') ?: System.getenv('KEYSTORE_FILE')
+def releaseStorePassword = keystoreProps.getProperty('storePassword') ?: System.getenv('KEYSTORE_PASSWORD')
+def releaseKeyAlias = keystoreProps.getProperty('keyAlias') ?: System.getenv('KEY_ALIAS')
+def releaseKeyPassword = keystoreProps.getProperty('keyPassword') ?: System.getenv('KEY_PASSWORD')
+def hasReleaseSigning = releaseStorePath && file(releaseStorePath).exists() && releaseStorePassword && releaseKeyAlias && releaseKeyPassword
+
+android {
+    namespace 'com.manyusitech.systemoptima'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.manyusitech.systemoptima'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+
+        manifestPlaceholders = [
+            defaultUrl: rawAppUrl,
+            appHost   : parsedUrl.host,
+        ]
+        buildConfigField 'String', 'TRUSTED_APP_URL', "\"${rawAppUrl}\""
+        buildConfigField 'String', 'TRUSTED_APP_HOST', "\"${parsedUrl.host}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(releaseStorePath)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+    implementation 'androidx.browser:browser:1.8.0'
+}
